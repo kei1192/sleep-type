@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30秒でわかる睡眠タイプ診断｜夜勤・シフト勤務専門</title>
+<meta name="description" content="夜勤・シフト勤務の人のための睡眠タイプ診断。7つの質問に答えるだけで、あなたの眠れない原因のタイプと改善の優先順位がわかります。登録不要・約30秒。">
+<meta property="og:title" content="30秒でわかる睡眠タイプ診断｜夜勤・シフト勤務専門">
+<meta property="og:description" content="夜勤明けに眠れないのは意志の弱さじゃなくてタイプの問題。7問・30秒であなたの睡眠タイプを診断します。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { --dawn:#F2B263; --mist:#7FA8D9; --ink:#F2EFE6; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  min-height:100vh;
+  background:linear-gradient(180deg,#0B1626 0%,#12233B 55%,#1B3350 100%);
+  font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans','Yu Gothic',sans-serif;
+  color:var(--ink);
+  padding:28px 16px 40px;
+}
+.container { max-width:480px; margin:0 auto; }
+header { text-align:center; margin-bottom:20px; }
+.brand { letter-spacing:.35em; font-size:12px; opacity:.75; }
+.brand-sub { font-size:14px; margin-top:6px; opacity:.9; }
+.card {
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(242,239,230,.14);
+  border-radius:20px;
+  padding:26px 22px;
+  backdrop-filter:blur(6px);
+  animation:fade .35s ease;
+}
+@keyframes fade { from{opacity:0;transform:translateY(6px);} to{opacity:1;transform:none;} }
+@media (prefers-reduced-motion:reduce){ .card{animation:none;} }
+h1 { font-size:22px; text-align:center; margin-bottom:12px; line-height:1.5; }
+h2 { font-size:18px; margin:6px 0 16px; line-height:1.6; }
+.lead { font-size:14.5px; line-height:1.9; opacity:.92; margin-bottom:14px; }
+.small { font-size:12px; opacity:.6; text-align:center; margin-bottom:16px; }
+.disclaimer { font-size:11px; opacity:.55; line-height:1.7; margin-top:16px; }
+.pr-note { font-size:11px; opacity:.55; margin:6px 0 18px; }
+.emoji-hero { font-size:44px; text-align:center; margin-bottom:8px; }
+.primary-btn {
+  display:block; width:100%; padding:14px; margin-top:6px;
+  background:linear-gradient(90deg,#F2B263,#E89A4B); color:#21160A;
+  border:none; border-radius:12px; font-size:15px; font-weight:700;
+  cursor:pointer; font-family:inherit; letter-spacing:.05em;
+}
+.primary-btn:hover { filter:brightness(1.06); }
+.primary-btn:focus-visible,.opt-btn:focus-visible,.ghost-btn:focus-visible { outline:2px solid var(--dawn); outline-offset:2px; }
+.opt-btn {
+  display:block; width:100%; text-align:left; padding:13px 14px; margin-bottom:10px;
+  background:rgba(255,255,255,.05); color:var(--ink);
+  border:1px solid rgba(242,239,230,.18); border-radius:12px;
+  font-size:14px; line-height:1.6; cursor:pointer; font-family:inherit;
+  transition:background .15s ease,border-color .15s ease;
+}
+.opt-btn:hover { background:rgba(242,178,99,.14); border-color:var(--dawn); }
+.ghost-btn {
+  background:none; border:none; color:var(--ink); opacity:.6;
+  font-size:13px; margin-top:10px; cursor:pointer; font-family:inherit; display:block;
+}
+.ghost-btn:hover { opacity:1; }
+.center { margin-left:auto; margin-right:auto; }
+.progress-wrap { height:5px; background:rgba(242,239,230,.12); border-radius:99px; overflow:hidden; margin-bottom:14px; }
+.progress-bar { height:100%; background:linear-gradient(90deg,#7FA8D9,#F2B263); border-radius:99px; transition:width .3s ease; }
+.q-count { font-size:12px; letter-spacing:.1em; opacity:.7; }
+.result-label { font-size:12px; letter-spacing:.25em; opacity:.7; text-align:center; }
+.result-type { font-size:26px; font-weight:700; text-align:center; margin:8px 0 14px; }
+.result-type .emoji { font-size:40px; margin-right:10px; }
+.section-title {
+  font-size:13px; letter-spacing:.12em; opacity:.75;
+  border-left:3px solid var(--dawn); padding-left:8px; margin:22px 0 10px;
+}
+.axis-row { display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:4px; }
+.axis-track { height:8px; background:rgba(242,239,230,.1); border-radius:99px; overflow:hidden; margin-bottom:10px; }
+.axis-fill { height:100%; border-radius:99px; transition:width .5s ease; }
+.action-list { padding-left:20px; }
+.action-list li { font-size:14px; line-height:1.8; margin-bottom:8px; }
+.item-card {
+  display:block; text-decoration:none; color:inherit;
+  background:rgba(255,255,255,.05); border:1px solid rgba(242,239,230,.16);
+  border-radius:14px; padding:14px 16px; margin-bottom:10px;
+  transition:border-color .15s ease,background .15s ease;
+}
+.item-card:hover { border-color:var(--dawn); background:rgba(242,178,99,.08); }
+.item-tag { font-size:11px; color:var(--dawn); letter-spacing:.1em; margin-bottom:2px; }
+.item-name { font-size:15px; font-weight:700; margin-bottom:4px; }
+.item-why { font-size:12.5px; opacity:.8; line-height:1.7; }
+.item-cta { font-size:12.5px; margin-top:8px; color:var(--dawn); }
+footer { text-align:center; font-size:11px; opacity:.45; margin-top:26px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">YAKIN SLEEP LAB</div>
+    <div class="brand-sub">夜勤・シフト勤務の人のための睡眠タイプ診断</div>
+  </header>
+  <div id="app"></div>
+  <footer>© YAKIN SLEEP LAB ｜ 本診断はセルフチェック目的のコンテンツです</footer>
+</div>
+
+<script>
+// ============================================================
+// 設定：アフィリエイトリンクはこの AFFILIATE を書き換えるだけ
+// url を ASP の広告リンクに差し替えてください（"#" はダミー）
+// ============================================================
+const AFFILIATE = {
+  light_alarm:   { url: "#" }, // 光目覚まし
+  wearable:      { url: "#" }, // 睡眠計測ウェアラブル
+  sunglasses:    { url: "#" }, // 遮光サングラス
+  curtain:       { url: "#" }, // 遮光1級カーテン
+  whitenoise:    { url: "#" }, // ホワイトノイズ/耳栓
+  mattress_cool: { url: "#" }, // 通気性マットレス
+  bath:          { url: "#" }, // 炭酸入浴剤
+  lamp:          { url: "#" }, // 暖色間接照明
+  decaf:         { url: "#" }, // デカフェ
+  earplug:       { url: "#" }, // 睡眠用耳栓
+  mattress:      { url: "#" }, // 体圧分散マットレス
+  tracker:       { url: "#" }, // 睡眠トラッカー
+  pillow:        { url: "#" }, // 高さ調整枕
+};
+
+const AXES = { rhythm:"体内リズム", env:"睡眠環境", onset:"寝つき", wake:"中途覚醒", recovery:"回復力" };
+const MAX_PER_AXIS = { rhythm:12, env:10, onset:13, wake:8, recovery:8 };
+
+const QUESTIONS = [
+  { q:"勤務形態に一番近いのは？", options:[
+    { label:"夜勤専従（ほぼ夜勤のみ）", w:{rhythm:3} },
+    { label:"2〜3交代のシフト勤務", w:{rhythm:4} },
+    { label:"不定期シフト（日により変動）", w:{rhythm:5} },
+    { label:"日勤中心（たまに夜勤）", w:{rhythm:2} },
+  ]},
+  { q:"夜勤明け、布団に入ってから眠るまでどのくらい？", options:[
+    { label:"15分以内に眠れる", w:{} },
+    { label:"30分くらいかかる", w:{onset:2} },
+    { label:"1時間以上かかる", w:{onset:4} },
+    { label:"眠くならず、そのまま起きてしまう日もある", w:{onset:5,rhythm:2} },
+  ]},
+  { q:"日中に眠るとき、部屋の明るさは？", options:[
+    { label:"遮光カーテン等でほぼ真っ暗にできている", w:{} },
+    { label:"カーテンはあるが光が漏れる", w:{env:3} },
+    { label:"普通のカーテンで、部屋は明るめ", w:{env:5} },
+    { label:"アイマスクでしのいでいる", w:{env:2} },
+  ]},
+  { q:"眠っている途中で目が覚めることは？", options:[
+    { label:"ほとんどない", w:{} },
+    { label:"物音・生活音で目が覚めることが多い", w:{wake:4,env:3} },
+    { label:"暑さ・寝汗で目が覚めることが多い", w:{wake:4,env:2} },
+    { label:"原因はわからないが細切れにしか眠れない", w:{wake:5} },
+  ]},
+  { q:"起きたときの体の感覚に一番近いのは？", options:[
+    { label:"スッキリ起きられる日が多い", w:{} },
+    { label:"眠った気がしない", w:{recovery:4} },
+    { label:"腰や肩が痛い・こわばる", w:{recovery:3,env:2} },
+    { label:"頭が重く、目覚めてもぼーっとする", w:{recovery:4,rhythm:2} },
+  ]},
+  { q:"寝る前の習慣で、あてはまるのは？", options:[
+    { label:"カフェインもスマホも控えている", w:{} },
+    { label:"明け方までカフェインを摂ることが多い", w:{onset:4} },
+    { label:"布団でスマホを30分以上見てしまう", w:{onset:4} },
+    { label:"両方あてはまる", w:{onset:5,recovery:1} },
+  ]},
+  { q:"今いちばん解決したい悩みは？", options:[
+    { label:"眠りにつくまでが長い", w:{onset:3} },
+    { label:"途中で目が覚める・眠りが浅い", w:{wake:3} },
+    { label:"寝ても疲れが取れない", w:{recovery:3} },
+    { label:"生活リズムそのものがぐちゃぐちゃ", w:{rhythm:3} },
+  ]},
+];
+
+const TYPES = {
+  rhythm: {
+    name:"時差ぼけリズム型", emoji:"🌗",
+    summary:"体内時計と勤務スケジュールのズレが睡眠の質を下げている状態。眠る時刻が毎回違うため、体が「いつ眠ればいいか」を学習できていません。シフトワーカーに最も多いタイプです。",
+    actions:[
+      "夜勤明けの帰宅時はサングラス等で朝日を浴びすぎない（体内時計を昼モードにしない）",
+      "眠る時刻がバラバラでも「起きてから最初の食事の時刻」をなるべく固定する",
+      "休日も就寝・起床のズレを2時間以内に収める",
+    ],
+    items:[
+      { tag:"光対策", name:"調光式ライト／光目覚まし", why:"起きたいタイミングで光を浴び、体内時計を合わせ直す", key:"light_alarm" },
+      { tag:"リズム記録", name:"睡眠計測ウェアラブル", why:"自分のリズムのズレを可視化して調整の手がかりに", key:"wearable" },
+      { tag:"帰宅時", name:"遮光サングラス", why:"夜勤明けの強い朝日をカットして入眠しやすく", key:"sunglasses" },
+    ],
+  },
+  env: {
+    name:"環境負け型", emoji:"🔆",
+    summary:"眠る力はあるのに、光・音・温度といった環境要因に睡眠を削られている状態。日中に眠るシフトワーカーは、夜に眠る人の何倍も環境の影響を受けます。逆に言えば、環境投資のリターンが最も大きいタイプです。",
+    actions:[
+      "遮光1級カーテン＋隙間対策で寝室をほぼ真っ暗にする",
+      "耳栓またはホワイトノイズで生活音をマスキングする",
+      "室温・寝具の通気性を見直し、暑さ・寝汗による覚醒を減らす",
+    ],
+    items:[
+      { tag:"光", name:"遮光1級カーテン", why:"日中睡眠の質を左右する最重要アイテム", key:"curtain" },
+      { tag:"音", name:"ホワイトノイズマシン／高性能耳栓", why:"宅配・生活音による中途覚醒をブロック", key:"whitenoise" },
+      { tag:"温度", name:"通気性の高いマットレス・パッド", why:"暑さ・寝汗由来の覚醒を減らす", key:"mattress_cool" },
+    ],
+  },
+  onset: {
+    name:"スイッチ切れない型", emoji:"🔋",
+    summary:"布団に入っても交感神経が高ぶったままで、覚醒スイッチが切れない状態。夜勤中のカフェインや強い光、寝る直前のスマホが主な原因です。「入眠前90分」の過ごし方を変えるだけで大きく改善が見込めるタイプです。",
+    actions:[
+      "カフェインは勤務終了の6時間前までと決める",
+      "帰宅後はぬるめの入浴→部屋を暗くする、の順で覚醒レベルを下げる",
+      "スマホは寝室の外で充電し、布団に持ち込まない",
+    ],
+    items:[
+      { tag:"入浴", name:"炭酸系入浴剤", why:"深部体温を一度上げて下げることで入眠を後押し", key:"bath" },
+      { tag:"光", name:"暖色系の間接照明", why:"帰宅後の照明を落として眠気を引き出す", key:"lamp" },
+      { tag:"代替ドリンク", name:"デカフェ・ノンカフェイン飲料", why:"夜勤後半のカフェインを置き換える", key:"decaf" },
+    ],
+  },
+  wake: {
+    name:"細切れ睡眠型", emoji:"🧩",
+    summary:"眠りにはつけるものの、途中で何度も目が覚めて睡眠が分断されている状態。音・温度などの環境要因と、浅い睡眠が組み合わさって起きていることが多く、「連続して眠れる時間」を伸ばすことが最優先です。",
+    actions:[
+      "目が覚める原因（音・暑さ・トイレ等）を1週間メモして特定する",
+      "音対策（耳栓・ホワイトノイズ）と光対策を同時に行う",
+      "就寝直前の水分・アルコールを控えめにする",
+    ],
+    items:[
+      { tag:"音", name:"睡眠用イヤープラグ", why:"中途覚醒の最大要因である生活音を遮断", key:"earplug" },
+      { tag:"寝具", name:"体圧分散マットレス", why:"寝返りのたびの覚醒を減らす", key:"mattress" },
+      { tag:"計測", name:"睡眠トラッカー", why:"覚醒タイミングを記録して原因特定に使う", key:"tracker" },
+    ],
+  },
+  recovery: {
+    name:"回復不足型", emoji:"🪫",
+    summary:"睡眠時間はある程度取れているのに、疲労が抜けていない状態。深い睡眠の不足や、体に合わない寝具、寝だめによるリズムの乱れが背景にあることが多いタイプです。「時間」より「質」への投資が効きます。",
+    actions:[
+      "起床時の腰・肩の痛みがあるなら、マットレス・枕の見直しを最優先に",
+      "寝だめをやめ、休日は「+2時間まで」のルールにする",
+      "就寝前のアルコールを減らす（眠りが浅くなる主要因）",
+    ],
+    items:[
+      { tag:"寝具", name:"高反発／体圧分散マットレス", why:"深い睡眠と起床時の体の痛み対策の本丸", key:"mattress" },
+      { tag:"枕", name:"高さ調整できる枕", why:"首・肩まわりの回復に直結", key:"pillow" },
+      { tag:"計測", name:"スマートウォッチ（睡眠計測）", why:"深い睡眠の量を可視化して改善を確認", key:"tracker" },
+    ],
+  },
+};
+
+// ---------------- state ----------------
+let step = -1; // -1: intro, 0..n-1: questions, n: result
+let answers = [];
+const app = document.getElementById("app");
+
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function scores(){
+  const s = { rhythm:0, env:0, onset:0, wake:0, recovery:0 };
+  answers.forEach((optIdx, qIdx) => {
+    const w = QUESTIONS[qIdx].options[optIdx].w;
+    for (const k in w) s[k] += w[k];
+  });
+  return s;
+}
+function resultKey(){
+  const s = scores();
+  return Object.keys(s).sort((a,b) => s[b]/MAX_PER_AXIS[b] - s[a]/MAX_PER_AXIS[a])[0];
+}
+
+function render(){
+  if (step === -1) return renderIntro();
+  if (step < QUESTIONS.length) return renderQuestion();
+  renderResult();
+}
+
+function renderIntro(){
+  app.innerHTML = `
+  <div class="card">
+    <div class="emoji-hero">🌙</div>
+    <h1>あなたの眠りは、どのタイプ？</h1>
+    <p class="lead">7つの質問に答えると、シフトワーカーに多い5つの睡眠タイプからあなたのタイプと、改善の優先順位を診断します。</p>
+    <p class="small">所要時間：約30秒／登録不要</p>
+    <button class="primary-btn" id="start">30秒で診断する</button>
+    <p class="disclaimer">※本診断は生活習慣のセルフチェックであり、医学的な診断ではありません。不眠が続く場合は医療機関にご相談ください。</p>
+  </div>`;
+  document.getElementById("start").onclick = () => { step = 0; render(); };
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[step];
+  const progress = ((step + 1) / QUESTIONS.length) * 100;
+  app.innerHTML = `
+  <div class="card">
+    <div class="progress-wrap"><div class="progress-bar" style="width:${progress}%"></div></div>
+    <div class="q-count">Q${step+1} <span style="opacity:.5">/ ${QUESTIONS.length}</span></div>
+    <h2>${esc(q.q)}</h2>
+    <div>${q.options.map((o,i)=>`<button class="opt-btn" data-i="${i}">${esc(o.label)}</button>`).join("")}</div>
+    ${step > 0 ? `<button class="ghost-btn" id="back">← ひとつ戻る</button>` : ""}
+  </div>`;
+  app.querySelectorAll(".opt-btn").forEach(btn => {
+    btn.onclick = () => { answers[step] = Number(btn.dataset.i); step++; render(); };
+  });
+  const back = document.getElementById("back");
+  if (back) back.onclick = () => { step--; render(); };
+}
+
+function renderResult(){
+  const key = resultKey();
+  const t = TYPES[key];
+  const s = scores();
+  const axisBars = Object.entries(AXES).map(([k,label]) => {
+    const pct = Math.round((s[k] / MAX_PER_AXIS[k]) * 100);
+    const color = k === key ? "var(--dawn)" : "var(--mist)";
+    return `
+      <div class="axis-row"><span>${label}</span><span style="opacity:.6">${pct}</span></div>
+      <div class="axis-track"><div class="axis-fill" style="width:${pct}%;background:${color}"></div></div>`;
+  }).join("");
+  const items = t.items.map(it => `
+    <a class="item-card" href="${AFFILIATE[it.key].url}" target="_blank" rel="noopener noreferrer sponsored">
+      <div class="item-tag">${esc(it.tag)}</div>
+      <div class="item-name">${esc(it.name)}</div>
+      <div class="item-why">${esc(it.why)}</div>
+      <div class="item-cta">詳しく見る →</div>
+    </a>`).join("");
+  app.innerHTML = `
+  <div class="card">
+    <div class="result-label">あなたの睡眠タイプ</div>
+    <div class="result-type"><span class="emoji">${t.emoji}</span>${esc(t.name)}</div>
+    <p class="lead">${esc(t.summary)}</p>
+    <div class="section-title">5軸スコア</div>
+    ${axisBars}
+    <div class="section-title">まずやること 3つ</div>
+    <ol class="action-list">${t.actions.map(a=>`<li>${esc(a)}</li>`).join("")}</ol>
+    <div class="section-title">このタイプにおすすめのアイテム</div>
+    ${items}
+    <p class="pr-note">※上記リンクにはプロモーション（広告）を含む場合があります。</p>
+    <button class="primary-btn" id="share">結果をXでシェアする</button>
+    <button class="ghost-btn center" id="restart">もう一度診断する</button>
+  </div>`;
+  document.getElementById("share").onclick = () => {
+    const text = `【睡眠タイプ診断】わたしの睡眠タイプは「${t.name}」${t.emoji} でした。夜勤・シフト勤務の睡眠、あなたのタイプは？ #睡眠タイプ診断 #夜勤`;
+    const url = location.href.split("#")[0];
+    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, "_blank");
+  };
+  document.getElementById("restart").onclick = () => { answers = []; step = -1; render(); };
+}
+
+render();
+</script>
+</body>
+</html>
